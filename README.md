@@ -1,6 +1,6 @@
 # Backtesting 99% Value at Risk on 16 years of fund returns
 
-This is a validation report on one-day 99% Value at Risk (VaR) for the TSP S Fund, a US stock index fund for federal employees. It compares historical simulation over 250 days with a volatility-scaled version on 3,922 daily forecasts, using Kupiec, Christoffersen and Diebold-Mariano tests. Breaches of historical simulation cluster, and its breach rate rises with market turbulence. Volatility scaling removes the clustering and lowers the forecast loss, but it sets VaR too high after turbulent periods.
+This is a validation report on one-day 99% Value at Risk (VaR) for the TSP S Fund, a US stock index fund for federal employees. It compares historical simulation over 250 days with a volatility-scaled version on 3,922 daily forecasts, using Kupiec, Christoffersen and Diebold-Mariano tests. Breaches of historical simulation cluster, and its breach rate rises with market turbulence. With volatility scaling the clustering is no longer detectable and the forecast loss is lower, but VaR is set too high after turbulent periods.
 
 ## Data
 
@@ -33,8 +33,6 @@ For historical simulation, the number of breaches gives a mixed answer that depe
 
 The step line shows why. VaR reaches 9.8% on March 19, 2020 and stays there until March 12, 2021, set by the single loss of March 18, 2020. Once the crash leaves the 250-day window, VaR falls to 3.8% within a week. The year 2021 has no breaches, and for its first ten weeks only a loss above 9.8% would have counted.
 
-The next check is how a method with a shorter memory behaves in the same period.
-
 <p align="center"><img src="outputs/two_thresholds.png" width="860" alt="Both VaR forecasts from January 2020 to June 2021. The volatility-scaled forecast peaks at 21.8 percent in March 2020 and falls back within months"></p>
 
 The volatility-scaled forecast rises within days and falls back within months. It also overshoots. On March 25, 2020 it is 21.8%, while the largest loss in the whole file is 14.4%.
@@ -45,7 +43,7 @@ To see whether this holds beyond 2020, each day is assigned to a tercile of the 
 
 <p align="center"><img src="outputs/by_state.png" width="620" alt="Breach rates with 95 percent intervals. Historical simulation: 0.9, 1.4 and 2.2 percent for calm, middle and turbulent. Volatility-scaled: 1.5, 1.2 and 0.5 percent"></p>
 
-The two methods err in opposite directions. The breach rate of historical simulation rises from 0.9% after calm periods to 2.2% after turbulent ones (p = 0.02 for equal rates). The rate of the volatility-scaled version falls from 1.5% to 0.5% (p = 0.02). Volatility tends to return to its average: over the next 20 days it is 29% higher after calm periods and 13% lower after turbulent ones. The scaled forecast assumes it stays where it is.
+The breach rate of historical simulation rises from 0.9% after calm periods to 2.2% after turbulent ones (p = 0.02 for equal rates). The volatility-scaled version shows the reverse, from 1.5% down to 0.5% (p = 0.02). Volatility tends to return to its average: over the next 20 days it is 29% higher after calm periods and 13% lower after turbulent ones. The scaled forecast assumes it stays where it is.
 
 ## Sensitivity
 
@@ -66,12 +64,12 @@ With the second-largest loss the count matches the nominal 1%. Breaches cluster 
 ## Conclusion
 
 1. Historical simulation over 250 days should not be the only VaR measure for this fund. It reacts late to a shock and keeps the shock for a year.
-2. The volatility-scaled version is the better of the two. A volatility forecast that returns to its long-run average, such as GARCH, is the natural next candidate, because it addresses the remaining error.
+2. The volatility-scaled version is the better of the two. A volatility forecast that returns to its long-run average, such as GARCH, would address the error that remains.
 3. A backtest report should state the order statistic in advance and show clustering and results by market state beside the count.
 
 ## Limits
 
-This is one fund, one confidence level and a one-day horizon. Both methods are compared on the same history, and the p-values are not adjusted for the number of tests. At 99% there are few breaches, so the intervals by market state are wide. The tests do not measure the size of losses beyond VaR. This is a study of past prices and not investment advice.
+This is one fund, one confidence level and a one-day horizon. Both methods are compared on the same history, and the p-values are not adjusted for the number of tests. At 99% there are few breaches, so the intervals by market state are wide. The tests do not measure the size of losses beyond VaR.
 
 ## Files and reproduction
 
@@ -79,9 +77,7 @@ This is one fund, one confidence level and a one-day horizon. Both methods are c
 |---|---|
 | [src/coverage.py](src/coverage.py) | Forecasts, backtests, market states, sensitivity |
 | [src/figures.py](src/figures.py) | Figures and [every number on this page](outputs/readme_numbers.csv) |
-| [reports/daily.md](reports/daily.md) | Stress test: how errors in the price feed change VaR and the breach count |
-| [reports/monthly.md](reports/monthly.md) | Factor exposures of the fund |
-| [reports/alerts.md](reports/alerts.md) | Steps to follow when a price check fires |
+| [reports/](reports) | Side studies: errors in the price feed, factor exposures of the fund |
 
 Python 3.12. Save the price history and the monthly [Fama-French factors](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) in `data/` under the names in [inputs.csv](data/inputs.csv), which also lists the file hashes. Later downloads contain more dates.
 
