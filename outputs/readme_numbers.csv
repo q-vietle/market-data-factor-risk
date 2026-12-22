@@ -1,0 +1,182 @@
+number,value,source
+first forecast day,2011-03-31,coverage.py
+last forecast day,2026-12-18,coverage.py
+simple: days,3922.0,coverage.csv
+simple: breaches,59.0,coverage.csv
+simple: kupiec_p,0.003136506139953737,coverage.csv
+simple: christoffersen_p,0.00022154331076974315,coverage.csv
+simple: rate_after_breach,0.1016949152542373,coverage.csv
+simple: rate_after_quiet_day,0.013723459347488347,coverage.csv
+simple: mean_threshold_pct,3.6277787165529998,coverage.csv
+simple: quantile_loss_bp,5.426979599224095,coverage.csv
+volatility_scaled: days,3922.0,coverage.csv
+volatility_scaled: breaches,41.0,coverage.csv
+volatility_scaled: kupiec_p,0.7767475525649974,coverage.csv
+volatility_scaled: christoffersen_p,0.3519230334951966,coverage.csv
+volatility_scaled: rate_after_breach,0.0,coverage.csv
+volatility_scaled: rate_after_quiet_day,0.010567010309278351,coverage.csv
+volatility_scaled: mean_threshold_pct,3.5102469596920955,coverage.csv
+volatility_scaled: quantile_loss_bp,4.372976411982792,coverage.csv
+"simple, third worst: breaches",59,order_statistics.csv
+"simple, third worst: design_rate_low",0.01195219123505976,order_statistics.csv
+"simple, third worst: design_rate_high",0.01195219123505976,order_statistics.csv
+"simple, third worst: expected_low",46.87649402390438,order_statistics.csv
+"simple, third worst: expected_high",46.87649402390438,order_statistics.csv
+"simple, third worst: kupiec_p_vs_1pct",0.003136506139953737,order_statistics.csv
+"simple, third worst: kupiec_p_vs_design",0.08676217455111623,order_statistics.csv
+"simple, third worst: christoffersen_p",0.00022154331076974315,order_statistics.csv
+"simple, third worst: rate_after_breach",0.1016949152542373,order_statistics.csv
+"simple, second worst: breaches",39,order_statistics.csv
+"simple, second worst: design_rate_low",0.00796812749003984,order_statistics.csv
+"simple, second worst: design_rate_high",0.00796812749003984,order_statistics.csv
+"simple, second worst: expected_low",31.250996015936256,order_statistics.csv
+"simple, second worst: expected_high",31.250996015936256,order_statistics.csv
+"simple, second worst: kupiec_p_vs_1pct",0.971809444056246,order_statistics.csv
+"simple, second worst: kupiec_p_vs_design",0.18028821938329098,order_statistics.csv
+"simple, second worst: christoffersen_p",0.0004926380700743102,order_statistics.csv
+"simple, second worst: rate_after_breach",0.10256410256410256,order_statistics.csv
+"simple, interpolated: breaches",65,order_statistics.csv
+"simple, interpolated: design_rate_low",0.01195219123505976,order_statistics.csv
+"simple, interpolated: design_rate_high",0.01593625498007968,order_statistics.csv
+"simple, interpolated: expected_low",46.87649402390438,order_statistics.csv
+"simple, interpolated: expected_high",62.50199203187251,order_statistics.csv
+"simple, interpolated: kupiec_p_vs_1pct",0.0001568944711419388,order_statistics.csv
+"simple, interpolated: kupiec_p_vs_design",,order_statistics.csv
+"simple, interpolated: christoffersen_p",0.0006793657430539734,order_statistics.csv
+"simple, interpolated: rate_after_breach",0.09230769230769231,order_statistics.csv
+"volatility_scaled, third worst: breaches",41,order_statistics.csv
+"volatility_scaled, third worst: design_rate_low",0.01195219123505976,order_statistics.csv
+"volatility_scaled, third worst: design_rate_high",0.01195219123505976,order_statistics.csv
+"volatility_scaled, third worst: expected_low",46.87649402390438,order_statistics.csv
+"volatility_scaled, third worst: expected_high",46.87649402390438,order_statistics.csv
+"volatility_scaled, third worst: kupiec_p_vs_1pct",0.7767475525649974,order_statistics.csv
+"volatility_scaled, third worst: kupiec_p_vs_design",0.37761152805929943,order_statistics.csv
+"volatility_scaled, third worst: christoffersen_p",0.3519230334951966,order_statistics.csv
+"volatility_scaled, third worst: rate_after_breach",0.0,order_statistics.csv
+"volatility_scaled, second worst: breaches",28,order_statistics.csv
+"volatility_scaled, second worst: design_rate_low",0.00796812749003984,order_statistics.csv
+"volatility_scaled, second worst: design_rate_high",0.00796812749003984,order_statistics.csv
+"volatility_scaled, second worst: expected_low",31.250996015936256,order_statistics.csv
+"volatility_scaled, second worst: expected_high",31.250996015936256,order_statistics.csv
+"volatility_scaled, second worst: kupiec_p_vs_1pct",0.057731571610979346,order_statistics.csv
+"volatility_scaled, second worst: kupiec_p_vs_design",0.5522564072713219,order_statistics.csv
+"volatility_scaled, second worst: christoffersen_p",0.5256582212266909,order_statistics.csv
+"volatility_scaled, second worst: rate_after_breach",0.0,order_statistics.csv
+"volatility_scaled, interpolated: breaches",48,order_statistics.csv
+"volatility_scaled, interpolated: design_rate_low",0.01195219123505976,order_statistics.csv
+"volatility_scaled, interpolated: design_rate_high",0.01593625498007968,order_statistics.csv
+"volatility_scaled, interpolated: expected_low",46.87649402390438,order_statistics.csv
+"volatility_scaled, interpolated: expected_high",62.50199203187251,order_statistics.csv
+"volatility_scaled, interpolated: kupiec_p_vs_1pct",0.17340805915892776,order_statistics.csv
+"volatility_scaled, interpolated: kupiec_p_vs_design",,order_statistics.csv
+"volatility_scaled, interpolated: christoffersen_p",0.6200126679359603,order_statistics.csv
+"volatility_scaled, interpolated: rate_after_breach",0.020833333333333332,order_statistics.csv
+"simple, calm: days",1308,by_state.csv
+"simple, calm: breaches",12,by_state.csv
+"simple, calm: rate",0.009174311926605505,by_state.csv
+"simple, calm: low",0.00474922958697317,by_state.csv
+"simple, calm: high",0.015970786354537927,by_state.csv
+"simple, calm: equal_rates_p",0.02227513462445621,by_state.csv
+"simple, calm: volatility_change_next_20_days",0.2870802085637445,by_state.csv
+"simple, middle: days",1307,by_state.csv
+"simple, middle: breaches",18,by_state.csv
+"simple, middle: rate",0.013771996939556235,by_state.csv
+"simple, middle: low",0.008182033665518196,by_state.csv
+"simple, middle: high",0.021678648902726267,by_state.csv
+"simple, middle: equal_rates_p",0.02227513462445621,by_state.csv
+"simple, middle: volatility_change_next_20_days",0.05541066037045139,by_state.csv
+"simple, turbulent: days",1307,by_state.csv
+"simple, turbulent: breaches",29,by_state.csv
+"simple, turbulent: rate",0.02218821729150727,by_state.csv
+"simple, turbulent: low",0.014908954756472779,by_state.csv
+"simple, turbulent: high",0.03171146747564916,by_state.csv
+"simple, turbulent: equal_rates_p",0.02227513462445621,by_state.csv
+"simple, turbulent: volatility_change_next_20_days",-0.13310255926909287,by_state.csv
+"volatility_scaled, calm: days",1308,by_state.csv
+"volatility_scaled, calm: breaches",19,by_state.csv
+"volatility_scaled, calm: rate",0.01452599388379205,by_state.csv
+"volatility_scaled, calm: low",0.008767651328050578,by_state.csv
+"volatility_scaled, calm: high",0.02259154400971702,by_state.csv
+"volatility_scaled, calm: equal_rates_p",0.020761924551310446,by_state.csv
+"volatility_scaled, calm: volatility_change_next_20_days",0.2870802085637445,by_state.csv
+"volatility_scaled, middle: days",1307,by_state.csv
+"volatility_scaled, middle: breaches",16,by_state.csv
+"volatility_scaled, middle: rate",0.01224177505738332,by_state.csv
+"volatility_scaled, middle: low",0.007012977948242674,by_state.csv
+"volatility_scaled, middle: high",0.019803929323077795,by_state.csv
+"volatility_scaled, middle: equal_rates_p",0.020761924551310446,by_state.csv
+"volatility_scaled, middle: volatility_change_next_20_days",0.05541066037045139,by_state.csv
+"volatility_scaled, turbulent: days",1307,by_state.csv
+"volatility_scaled, turbulent: breaches",6,by_state.csv
+"volatility_scaled, turbulent: rate",0.0045906656465187455,by_state.csv
+"volatility_scaled, turbulent: low",0.0016865001625782422,by_state.csv
+"volatility_scaled, turbulent: high",0.009964982309962117,by_state.csv
+"volatility_scaled, turbulent: equal_rates_p",0.020761924551310446,by_state.csv
+"volatility_scaled, turbulent: volatility_change_next_20_days",-0.13310255926909287,by_state.csv
+all days: simple_bp,5.426979599224095,score_gain.csv
+all days: scaled_bp,4.372976411982792,score_gain.csv
+all days: reduction,0.19421543198577618,score_gain.csv
+all days: dm_p,0.04227815737720593,score_gain.csv
+all days: share_of_gain_from_crash_weeks,0.5088183895849194,score_gain.csv
+without 20 Feb to 31 Mar 2020: simple_bp,4.772167888960824,score_gain.csv
+without 20 Feb to 31 Mar 2020: scaled_bp,4.250604368051067,score_gain.csv
+without 20 Feb to 31 Mar 2020: reduction,0.10929278538507814,score_gain.csv
+without 20 Feb to 31 Mar 2020: dm_p,0.0037802951567912114,score_gain.csv
+without 20 Feb to 31 Mar 2020: share_of_gain_from_crash_weeks,0.5088183895849194,score_gain.csv
+"simple, window 250, rank 3: days",3672,sensitivity.csv
+"simple, window 250, rank 3: breaches",53,sensitivity.csv
+"simple, window 250, rank 3: expected",43.88844621513944,sensitivity.csv
+"simple, window 250, rank 3: kupiec_p_vs_design",0.18023075782465559,sensitivity.csv
+"simple, window 250, rank 3: equal_rates_p",0.08291416829568884,sensitivity.csv
+"simple, window 250, rank 3: christoffersen_p",8.9940096319776e-05,sensitivity.csv
+"volatility_scaled, window 250, rank 3, decay 0.94: days",3672,sensitivity.csv
+"volatility_scaled, window 250, rank 3, decay 0.94: breaches",38,sensitivity.csv
+"volatility_scaled, window 250, rank 3, decay 0.94: expected",43.88844621513944,sensitivity.csv
+"volatility_scaled, window 250, rank 3, decay 0.94: kupiec_p_vs_design",0.3601102604553542,sensitivity.csv
+"volatility_scaled, window 250, rank 3, decay 0.94: equal_rates_p",0.0034168779045080375,sensitivity.csv
+"volatility_scaled, window 250, rank 3, decay 0.94: christoffersen_p",0.3726075954529443,sensitivity.csv
+"volatility_scaled, window 250, rank 3, decay 0.9: days",3672,sensitivity.csv
+"volatility_scaled, window 250, rank 3, decay 0.9: breaches",40,sensitivity.csv
+"volatility_scaled, window 250, rank 3, decay 0.9: expected",43.88844621513944,sensitivity.csv
+"volatility_scaled, window 250, rank 3, decay 0.9: kupiec_p_vs_design",0.5488804457501559,sensitivity.csv
+"volatility_scaled, window 250, rank 3, decay 0.9: equal_rates_p",0.002898581019688628,sensitivity.csv
+"volatility_scaled, window 250, rank 3, decay 0.9: christoffersen_p",0.3478410139477669,sensitivity.csv
+"volatility_scaled, window 250, rank 3, decay 0.97: days",3672,sensitivity.csv
+"volatility_scaled, window 250, rank 3, decay 0.97: breaches",48,sensitivity.csv
+"volatility_scaled, window 250, rank 3, decay 0.97: expected",43.88844621513944,sensitivity.csv
+"volatility_scaled, window 250, rank 3, decay 0.97: kupiec_p_vs_design",0.5384903353148978,sensitivity.csv
+"volatility_scaled, window 250, rank 3, decay 0.97: equal_rates_p",0.07574755667180376,sensitivity.csv
+"volatility_scaled, window 250, rank 3, decay 0.97: christoffersen_p",0.027089800209043793,sensitivity.csv
+"simple, window 500, rank 5: days",3672,sensitivity.csv
+"simple, window 500, rank 5: breaches",42,sensitivity.csv
+"simple, window 500, rank 5: expected",36.64670658682635,sensitivity.csv
+"simple, window 500, rank 5: kupiec_p_vs_design",0.38509657259793595,sensitivity.csv
+"simple, window 500, rank 5: equal_rates_p",0.02573388926811126,sensitivity.csv
+"simple, window 500, rank 5: christoffersen_p",0.0011731398106173453,sensitivity.csv
+"volatility_scaled, window 500, rank 5, decay 0.94: days",3672,sensitivity.csv
+"volatility_scaled, window 500, rank 5, decay 0.94: breaches",29,sensitivity.csv
+"volatility_scaled, window 500, rank 5, decay 0.94: expected",36.64670658682635,sensitivity.csv
+"volatility_scaled, window 500, rank 5, decay 0.94: kupiec_p_vs_design",0.18766199939140887,sensitivity.csv
+"volatility_scaled, window 500, rank 5, decay 0.94: equal_rates_p",0.010152391675989835,sensitivity.csv
+"volatility_scaled, window 500, rank 5, decay 0.94: christoffersen_p",0.49676574848670907,sensitivity.csv
+highest simple VaR (%),9.807340886545191,coverage.py
+simple VaR constant from,2020-03-19,coverage.py
+simple VaR constant to,2021-03-12,coverage.py
+loss on 2020-03-18 (%),9.807340886545191,coverage.py
+simple VaR on 2021-03-19 (%),3.7847873119260966,coverage.py
+simple breaches in 2021,0,coverage.py
+highest scaled VaR (%),21.75140709571343,coverage.py
+day of highest scaled VaR,2020-03-25,coverage.py
+largest loss (%),14.39849227995833,coverage.py
+day of largest loss,2020-03-16,coverage.py
+price check: calendar gap,34,daily_alerts.csv
+price check: absolute move over 7%,9,daily_alerts.csv
+months in the factor model,201,coefficients.csv
+CAPM adjusted R2,0.8864666131968155,coefficients.csv
+FF3 adjusted R2,0.9695327354067613,coefficients.csv
+size beta to October 2021,0.5659873733895653,stability.csv
+size beta from November 2021,0.7569470530457063,stability.csv
+"stress test, cents for dollars: clean_mean_pct",3.6305537516129673,var_impact.csv
+"stress test, cents for dollars: dirty_mean_pct",93.55288639148614,var_impact.csv
+"stress test, cents for dollars: clean_breaches",59,var_impact.csv
+"stress test, cents for dollars: dirty_breaches",45,var_impact.csv

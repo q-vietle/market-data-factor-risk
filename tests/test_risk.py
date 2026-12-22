@@ -49,6 +49,48 @@ def test_christoffersen_sees_clusters():
     assert coverage.christoffersen(cluster)[1] < 1e-6
 
 
+def test_worst_picks_the_rank_from_earlier_days_only():
+    values = pd.Series([5.0, 1.0, 4.0, 2.0, 100.0, 3.0])
+    assert coverage.worst(values, 1, window=4).iloc[4] == 5
+    assert coverage.worst(values, 2, window=4).iloc[4] == 4
+    assert coverage.worst(values, 2, window=4).iloc[5] == 4
+    assert coverage.worst(values, 1, window=4).iloc[:4].isna().all()
+
+
+def test_third_worst_of_250_equals_the_rounded_up_99_percent_quantile():
+    loss = pd.Series(np.random.default_rng(0).standard_t(4, 600))
+    quantile = loss.shift(1).rolling(250).quantile(0.99, interpolation="higher")
+    pd.testing.assert_series_equal(coverage.worst(loss, 3), quantile)
+
+
+def test_design_rate_for_independent_days():
+    # The next of 251 exchangeable losses is among the three largest with probability 3 / 251.
+    draws = np.random.default_rng(1).standard_t(4, (40_000, 251))
+    hits = draws[:, -1] > np.partition(draws[:, :-1], -3, axis=1)[:, -3]
+    assert hits.mean() == pytest.approx(3 / 251, abs=4 * np.sqrt(0.012 / 40_000))
+
+
+def test_equal_rates():
+    assert coverage.equal_rates([10, 10, 10], [1000, 1000, 1000]) == pytest.approx(1)
+    assert coverage.equal_rates([2, 10, 30], [1000, 1000, 1000]) < 0.001
+
+
+def test_market_state_ignores_the_day_itself():
+    loss = pd.Series(np.random.default_rng(2).normal(size=300), pd.bdate_range("2020-01-01", periods=300))
+    shocked = loss.copy()
+    shocked.iloc[100] = 50
+    days = loss.index[30:]
+    base, new = (coverage.market_state(x, days)[0] for x in (loss, shocked))
+    assert base.loc[loss.index[100]] == new.loc[loss.index[100]]
+    assert new.loc[loss.index[101]] > base.loc[loss.index[101]]
+
+
+def test_diebold_mariano():
+    noise = np.random.default_rng(3).normal(size=2000)
+    assert coverage.dm_test(noise - noise.mean()) == pytest.approx(1)
+    assert coverage.dm_test(noise + 0.2) < 0.001
+
+
 @pytest.mark.skipif(not (ROOT / "data/fund-price-history.csv").exists(), reason="price file not downloaded")
 def test_threshold_uses_only_earlier_losses():
     loss = -risk.load_prices().pct_change(fill_method=None).dropna().iloc[:600]
