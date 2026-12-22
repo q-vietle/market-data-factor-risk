@@ -1,0 +1,5 @@
+experiment,rule,n,hits,false_alarms,fraction
+historical_copy,absolute move over 7%,112,112,0,1.0
+historical_copy,calendar gap,56,56,0,1.0
+historical_copy,none,4009,0,11,0.0027438263906211027
+historical_copy,unchanged 3 returns,56,56,0,1.0

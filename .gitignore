@@ -1,0 +1,5 @@
+.venv/
+_tmp/
+__pycache__/
+data/*.zip
+data/fund-price-history.csv

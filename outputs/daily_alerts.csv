@@ -1,0 +1,44 @@
+date,rule,action
+2010-10-11,calendar gap,verify calendar
+2010-11-11,calendar gap,verify calendar
+2011-08-08,absolute move over 7%,verify move
+2011-10-10,calendar gap,verify calendar
+2011-11-11,calendar gap,verify calendar
+2012-10-08,calendar gap,verify calendar
+2012-11-12,calendar gap,verify calendar
+2013-10-14,calendar gap,verify calendar
+2013-11-11,calendar gap,verify calendar
+2014-10-13,calendar gap,verify calendar
+2014-11-11,calendar gap,verify calendar
+2015-10-12,calendar gap,verify calendar
+2015-11-11,calendar gap,verify calendar
+2016-10-10,calendar gap,verify calendar
+2016-11-11,calendar gap,verify calendar
+2017-10-09,calendar gap,verify calendar
+2018-10-08,calendar gap,verify calendar
+2018-11-12,calendar gap,verify calendar
+2019-10-14,calendar gap,verify calendar
+2019-11-11,calendar gap,verify calendar
+2020-03-09,absolute move over 7%,verify move
+2020-03-12,absolute move over 7%,verify move
+2020-03-13,absolute move over 7%,verify move
+2020-03-16,absolute move over 7%,verify move
+2020-03-18,absolute move over 7%,verify move
+2020-03-24,absolute move over 7%,verify move
+2020-04-06,absolute move over 7%,verify move
+2020-10-12,calendar gap,verify calendar
+2020-11-11,calendar gap,verify calendar
+2021-10-11,calendar gap,verify calendar
+2021-11-11,calendar gap,verify calendar
+2022-05-27,calendar gap,verify calendar
+2022-05-31,calendar gap,verify calendar
+2022-10-10,calendar gap,verify calendar
+2022-11-11,calendar gap,verify calendar
+2023-10-09,calendar gap,verify calendar
+2024-10-14,calendar gap,verify calendar
+2024-11-11,calendar gap,verify calendar
+2025-04-09,absolute move over 7%,verify move
+2025-10-13,calendar gap,verify calendar
+2025-11-11,calendar gap,verify calendar
+2026-10-12,calendar gap,verify calendar
+2026-11-11,calendar gap,verify calendar
