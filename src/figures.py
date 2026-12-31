@@ -6,13 +6,12 @@ import matplotlib
 import numpy as np
 import pandas as pd
 
-from coverage import thresholds
-from risk import OUT, load_prices
+from risk import OUT
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-BLUE, ORANGE, PALE, GREY, INK = "#257de0", "#f47230", "#b9cfe8", "#9a9a9a", "#1a1a1a"
+BLUE, ORANGE, GREY, INK = "#257de0", "#f47230", "#9a9a9a", "#1a1a1a"
 STATES = ["calm", "middle", "turbulent"]
 plt.rcParams.update({"font.size": 11, "axes.titlesize": 13, "axes.titleweight": "bold", "axes.titlelocation": "left",
                      "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#c4c4c4",
@@ -38,36 +37,40 @@ def simple_threshold(d):
     save(fig, "simple_threshold")
 
 
-def two_thresholds(d):
+def three_thresholds(d):
     d = d["2020-01":"2021-06"]
     fig, ax = plt.subplots(figsize=(8.6, 3.7))
     ax.vlines(d.index, 0, 100 * d.loss.clip(lower=0), color="#cccccc", lw=1.4)
     ax.step(d.index, 100 * d.simple, where="post", color=ORANGE, lw=2)
     ax.plot(d.index, 100 * d.volatility_scaled, color=BLUE, lw=2)
-    ax.text(pd.Timestamp("2020-10-25"), 10.3, "Historical simulation", color=INK)
-    ax.text(pd.Timestamp("2020-05-05"), 14.3, "Volatility-scaled", color=INK)
-    ax.set(ylim=(0, 23), ylabel="Loss (%)")
+    ax.plot(d.index, 100 * d.garch, color=INK, lw=1.6)
+    ax.text(pd.Timestamp("2020-10-25"), 10.3, "Historical simulation", color=ORANGE)
+    ax.text(pd.Timestamp("2020-04-20"), 17.3, "Volatility-scaled", color=BLUE)
+    ax.text(pd.Timestamp("2020-04-01"), 22.3, "GARCH", color=INK)
+    ax.set(ylim=(0, 26), ylabel="Loss (%)")
     ax.set_title("99% VaR from January 2020 to June 2021")
-    save(fig, "two_thresholds")
+    save(fig, "three_thresholds")
 
 
 def by_state(table, design):
     fig, ax = plt.subplots(figsize=(7.4, 3.9))
     x = np.arange(3)
-    for shift, model, color, label in [(-0.2, "simple", ORANGE, "Historical simulation"),
-                                       (0.2, "volatility_scaled", BLUE, "Volatility-scaled")]:
+    for shift, model, color, label in [(-0.28, "simple", ORANGE, "Historical simulation"),
+                                       (0, "volatility_scaled", BLUE, "Volatility-scaled"),
+                                       (0.28, "garch", GREY, "GARCH")]:
         g = table[table.model == model].set_index("state").loc[STATES]
-        ax.bar(x + shift, 100 * g.rate, 0.36, color=color, label=label)
+        ax.bar(x + shift, 100 * g.rate, 0.26, color=color, label=label)
         ax.errorbar(x + shift, 100 * g.rate, yerr=100 * np.array([g.rate - g.low, g.high - g.rate]), fmt="none",
                     ecolor=INK, lw=1.1, capsize=3)
         for i, rate in enumerate(g.rate):
-            ax.text(i + shift - 0.05, 100 * rate + 0.05, f"{100 * rate:.1f}", ha="right", color=INK, fontsize=10)
+            ax.text(i + shift - 0.03, 100 * rate + 0.05, f"{100 * rate:.1f}", ha="right", color=INK, fontsize=10)
     ax.axhline(100 * design, color=INK, ls="--", lw=1.1)
     ax.text(2.45, 100 * design + 0.05, f"{100 * design:.1f}%", ha="left", color=INK)
     ax.set(xticks=x, xticklabels=["Calm", "Middle", "Turbulent"], xlim=(-0.5, 2.7), ylabel="Breaches (% of days)",
            xlabel="Volatility of the 20 days before (terciles)")
     ax.set_title("Breach rate by market state")
-    ax.legend(loc="upper left")
+    ax.set_ylim(0, 4)
+    ax.legend(loc="upper left", ncols=3, fontsize=10)
     save(fig, "by_state")
 
 
@@ -81,7 +84,7 @@ def numbers(d):
     add("coverage.py", "last forecast day", str(d.index[-1].date()))
     c = read("coverage").set_index("model")
     for model, r in c.iterrows():
-        for column in ["days", "breaches", "kupiec_p", "christoffersen_p", "rate_after_breach", "rate_after_quiet_day",
+        for column in ["days", "breaches", "kupiec_p", "kupiec_p_vs_design", "christoffersen_p", "rate_after_breach", "rate_after_quiet_day",
                        "mean_threshold_pct", "quantile_loss_bp"]:
             add("coverage.csv", f"{model}: {column}", r[column])
     for r in read("order_statistics").itertuples():
@@ -92,8 +95,8 @@ def numbers(d):
         for column in ["days", "breaches", "rate", "low", "high", "equal_rates_p", "volatility_change_next_20_days"]:
             add("by_state.csv", f"{r.model}, {r.state}: {column}", getattr(r, column))
     for r in read("score_gain").itertuples():
-        for column in ["simple_bp", "scaled_bp", "reduction", "dm_p", "share_of_gain_from_crash_weeks"]:
-            add("score_gain.csv", f"{r.sample}: {column}", getattr(r, column))
+        for column in ["first_bp", "second_bp", "reduction", "dm_p", "share_of_gain_from_crash_weeks"]:
+            add("score_gain.csv", f"{r.second} against {r.first}, {r.sample}: {column}", getattr(r, column))
     for r in read("sensitivity").itertuples():
         decay = "" if np.isnan(r.decay) else f", decay {r.decay}"
         for column in ["days", "breaches", "expected", "kupiec_p_vs_design", "equal_rates_p", "christoffersen_p"]:
@@ -107,6 +110,15 @@ def numbers(d):
     add("coverage.py", "simple breaches in 2021", int((d.loss > d.simple)["2021"].sum()))
     add("coverage.py", "highest scaled VaR (%)", 100 * d.volatility_scaled.max())
     add("coverage.py", "day of highest scaled VaR", str(d.volatility_scaled.idxmax().date()))
+    add("coverage.py", "highest GARCH VaR (%)", 100 * d.garch.max())
+    add("coverage.py", "day of highest GARCH VaR", str(d.garch.idxmax().date()))
+    for model in ["volatility_scaled", "garch"]:
+        after = d[model]["2020-04-01":]
+        add("coverage.py", f"{model}: first day below 6% after March 2020", str(after[after < 0.06].index[0].date()))
+    for r in read("funds").itertuples():
+        for column in ["breaches", "kupiec_p_vs_design", "christoffersen_p", "rate_after_breach", "quantile_loss_bp",
+                       "rate_calm", "rate_turbulent", "equal_rates_p"]:
+            add("funds.csv", f"{r.fund}, {r.model}: {column}", getattr(r, column))
     add("coverage.py", "largest loss (%)", 100 * d.loss.max())
     add("coverage.py", "day of largest loss", str(d.loss.idxmax().date()))
     checks = read("daily_alerts").rule.value_counts()
@@ -126,12 +138,12 @@ def numbers(d):
 
 
 def main():
-    d = thresholds(-load_prices().pct_change(fill_method=None).dropna()).dropna()
+    d = pd.read_csv(OUT / "forecasts.csv", index_col="date", parse_dates=True)
     simple_threshold(d)
-    two_thresholds(d)
+    three_thresholds(d)
     by_state(pd.read_csv(OUT / "by_state.csv"), 3 / 251)
     table = numbers(d)
-    table.to_csv(OUT / "readme_numbers.csv", index=False)
+    table.to_csv(OUT / "readme_numbers.csv", index=False, float_format="%.10g")
     print(table.to_string(index=False))
 
 

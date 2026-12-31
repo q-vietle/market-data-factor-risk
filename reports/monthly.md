@@ -1,29 +1,31 @@
-# Monthly S Fund factor attribution
+# Factor exposures of the S Fund
 
-**The market loading changed less than the size loading.** The three-factor model's size beta increased from 0.566 to 0.757 in the later interval. Treat the full-period exposure as a historical average when discussing later returns.
+Which risks drive the monthly returns of the fund, and are they stable? The fund holds small and mid-size US stocks, so it should load on the market and on size.
 
-## Matched monthly returns
+## Data and method
 
-Use the last observed S Fund price in each complete calendar month, calculate simple returns and subtract the matching risk-free return. Convert the Kenneth French file from percent to decimals before joining. February 2010 through October 2026 supplies 201 common months. No perturbed prices enter this analysis. Intercept estimates and their HAC standard errors below are monthly percentages. Betas are unitless.
+Monthly returns from the last price of each month, minus the risk-free rate, for 201 months from February 2010 to October 2026. The factors come from the [Kenneth French data library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html). The models are linear regressions with HAC standard errors (three lags).
 
-| Model | Alpha | Alpha SE | Market beta (SE) | Size beta (SE) | Value beta (SE) | Adjusted R² |
-|---|---:|---:|---:|---:|---:|---:|
-| CAPM | −0.293% | 0.119% | 1.175 (0.037) | — | — | 0.886 |
-| Three factors | −0.102% | 0.065% | 1.051 (0.020) | 0.635 (0.028) | 0.058 (0.028) | 0.970 |
+## Results
 
-Use three HAC lags. The full-period alpha interval crosses zero for the three-factor fit. A negative single-factor intercept can reflect omitted exposure.
+| Model | Monthly alpha (SE) | Market (SE) | Size (SE) | Value (SE) | Adjusted R² |
+|---|---:|---:|---:|---:|---:|
+| Market only | -0.29% (0.12%) | 1.17 (0.04) | | | 0.89 |
+| Three factors | -0.10% (0.07%) | 1.05 (0.02) | 0.64 (0.03) | 0.06 (0.03) | 0.97 |
 
-## Chronological stability check
+The negative alpha of the market model shrinks once size and value are included, and its interval then covers zero.
 
-Fit on February 2010 through October 2021 (141 months). Keep the slopes and intercept fixed to explain returns in November 2021 through October 2026 (60 months). Refit separately on those 60 months only to measure changes. This is a retrospective stability check following full-sample exploration. Contemporaneous factors would be unavailable for an advance trading forecast.
+To check stability, the models are fitted on the first 141 months (to October 2021) and again on the last 60.
 
-| Exposure | Earlier beta (SE) | Later beta (SE) | Change |
+| Exposure | To October 2021 (SE) | From November 2021 (SE) | Change |
 |---|---:|---:|---:|
-| CAPM market | 1.184 (0.044) | 1.150 (0.064) | −0.034 |
-| Three-factor market | 1.067 (0.026) | 1.039 (0.028) | −0.028 |
-| Size | 0.566 (0.024) | 0.757 (0.050) | +0.191 |
-| Value | 0.033 (0.041) | 0.100 (0.033) | +0.068 |
+| Market, market-only model | 1.18 (0.04) | 1.15 (0.06) | -0.03 |
+| Market, three factors | 1.07 (0.03) | 1.04 (0.03) | -0.03 |
+| Size | 0.57 (0.02) | 0.76 (0.05) | +0.19 |
+| Value | 0.03 (0.04) | 0.10 (0.03) | +0.07 |
 
-Frozen-coefficient monthly RMSE was 2.33% for CAPM and 1.25% for three factors. Monitor the size loading when refreshing attribution. Differences are descriptive and rounded from unrounded fits.
+The market exposure barely changes, while the size exposure rises. An average over the full period therefore understates the recent size exposure. With coefficients from the first period, the typical monthly error in the last 60 months is 2.3% for the market model and 1.2% for three factors.
 
-[Estimates and confidence intervals](../outputs/coefficients.csv) · [Stability and later RMSE](../outputs/stability.csv) · [Matched inputs](../outputs/monthly.csv)
+These regressions explain returns with factors from the same month. They do not forecast.
+
+[Estimates](../outputs/coefficients.csv) · [Stability](../outputs/stability.csv) · [Monthly data](../outputs/monthly.csv)

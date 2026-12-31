@@ -1,26 +1,26 @@
-# Daily feed quality and historical losses
+# Errors in the price feed
 
-**Keep feed exceptions separate from investment losses.** Between January 2010 and December 18, 2026, the original TSP S Fund series has 59 breaches in 3,982 forecasts (1.48%). The feed shows 34 differences from the exchange calendar and nine large moves. The schedule is a proxy. Review all 43 flags before classifying them.
+How much do common errors in a price feed change a VaR estimate, and do simple checks find them? This study damages a copy of the S Fund prices on purpose and compares VaR before and after. It uses historical simulation over 250 days, 3,982 forecasts from January 2011 to December 18, 2026.
 
-![Historical losses](../outputs/breaches.png)
+## Method
 
-## Controlled damage to a copy of the real series
+After the first 300 prices, three errors are repeated every 70 days: three frozen prices, a missing date, and one price recorded in cents instead of dollars. This is far more frequent than in a real feed. The aim is to see how VaR fails, so the results do not estimate a real error rate. Days missing from the damaged copy are left out of the comparison.
 
-After 300 prices, repeat three faults every 70 observations. Freeze three prices, omit a date and multiply one price by 100 to represent cents in a dollar feed. The intentionally severe frequency tests failure behavior. It does not estimate a real defect rate. Evaluate a 99% historical loss threshold using only the prior 250 observed returns. Align forecasts by date before subtracting them. A missing date creates a longer return interval and excludes that date from the paired comparison.
+Six checks run on the prices: duplicate dates, invalid prices, missing dates, extra dates, three unchanged returns in a row and moves above 7%.
 
-| Fault | Paired dates | Mean clean VaR | Mean damaged VaR | Forecasts changed | Largest absolute change, bp |
+## Results
+
+| Error | Days compared | Average VaR, clean | Average VaR, damaged | Forecasts changed | Largest change (basis points) |
 |---|---:|---:|---:|---:|---:|
-| Frozen prices | 3,982 | 3.631% | 3.759% | 1,752 | 126.8 |
-| Missing dates | 3,926 | 3.630% | 3.648% | 232 | 373.6 |
-| Cents in dollar field | 3,982 | 3.631% | 93.553% | 3,891 | 9,732.3 |
-| All three | 3,926 | 3.630% | 93.548% | 3,836 | 9,732.5 |
+| Frozen prices | 3,982 | 3.63% | 3.76% | 1,752 | 127 |
+| Missing dates | 3,926 | 3.63% | 3.65% | 232 | 374 |
+| Cents for dollars | 3,982 | 3.63% | 93.55% | 3,891 | 9,732 |
+| All three | 3,926 | 3.63% | 93.55% | 3,836 | 9,732 |
 
-The quote after a unit error appears to fall about 99%. Repeated reversals occupy the extreme order statistics of a 250-observation window. In the combined scenario the recorded breach count falls from 58 to 45 on shared dates even as forecast quality collapses. A lower exception count alone can mislead.
+The return to dollars after a price in cents looks like a loss of 99%, and a few of these fill the largest losses of the window. With all three errors the number of breaches falls from 58 to 45 while the forecasts become useless. A low breach count alone is therefore not a sign of a good model.
 
-## Alert evaluation
+The checks find all 224 affected dates. They also flag 11 of the 4,009 other dates (0.3%), which include real market moves.
 
-Define a positive date in advance as the third unchanged return, an absent scheduled record, the mis-scaled quote or its reversal. The combined historical copy triggers all 224 expected dates across 168 incidents. Eleven of 4,009 other dates flag (0.274%). These are false positives relative to the injection labels only. They include unlabelled market moves and possible side effects of the injections. The original fund calendar supplies the reference dates for this experiment.
+On the original prices the checks flag 34 trading days without a fund price and nine moves above 7%. A large move that agrees with the source stays in the data.
 
-The detector was tested on known single faults in the [unit tests](../tests/test_risk.py). Keep verified shocks, reconcile missing sessions and hold suspect units until corrected.
-
-[Date-level history](../outputs/historical_copy_injections.csv) · [Detection scores](../outputs/alert_performance.csv) · [Impact](../outputs/var_impact.csv) · [Triage](alerts.md)
+[Damaged series](../outputs/historical_copy_injections.csv) · [Checks](../outputs/alert_performance.csv) · [Effect on VaR](../outputs/var_impact.csv) · [Tests](../tests/test_risk.py)

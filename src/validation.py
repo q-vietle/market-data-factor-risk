@@ -35,7 +35,7 @@ def evaluate(clean, experiment, mode='all'):
     table["clean_VaR"]=b.VaR99
     table["dirty_VaR"]=dirty.VaR99
     table["delta_bp"]=10000*(table.dirty_VaR-table.clean_VaR)
-    if mode=="all": table.to_csv(OUT/f"{experiment}_injections.csv",index_label="date")
+    if mode=="all": table.to_csv(OUT/f"{experiment}_injections.csv",float_format="%.10g",index_label="date")
     # Score each actionable date once. An unchanged run alerts only on its third return.
     rows=[]
     for rule,g in table.groupby("expected"):
@@ -88,5 +88,5 @@ if __name__=="__main__":
         impacts.append(one)
     for name,df in [("alert_performance",pd.DataFrame(scores)),("var_impact",pd.DataFrame(impacts)),
                     ("stability",stability())]:
-        df.to_csv(OUT/(name+".csv"),index=False)
+        df.to_csv(OUT/(name+".csv"),float_format="%.10g",index=False)
         print(df.round(6).to_string(index=False))

@@ -1,4 +1,4 @@
-"""Retrospective risk study on one S Fund share. No live inputs."""
+"""Price checks, historical simulation and monthly factor models for the S Fund."""
 from pathlib import Path
 import re
 import zipfile
@@ -6,9 +6,6 @@ import numpy as np
 import pandas as pd
 import exchange_calendars as xc
 import statsmodels.api as sm
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
@@ -62,21 +59,21 @@ def models(p):
             result.append([name,term,m.params[term],m.bse[term],*m.conf_int().loc[term],
                            m.rsquared_adj,np.std(m.resid,ddof=1),len(frame)])
     table = pd.DataFrame(result,columns=["model","term","estimate","HAC_SE","low","high","adj_R2","resid_sd","months"])
-    table.to_csv(OUT/"coefficients.csv",index=False)
-    frame.to_csv(OUT/"monthly.csv")
+    table.to_csv(OUT/"coefficients.csv",float_format="%.10g",index=False)
+    frame.to_csv(OUT/"monthly.csv",float_format="%.10g")
     print(frame.index[[0,-1]],table.to_string(index=False))
 
 
-def load_prices():
-    p = pd.read_csv(ROOT/"data/fund-price-history.csv",usecols=["Date","S Fund"]).dropna(how="all")
-    return p.set_index(pd.to_datetime(p.Date))["S Fund"].sort_index().loc["2010":]
+def load_prices(fund="S Fund"):
+    p = pd.read_csv(ROOT/"data/fund-price-history.csv",usecols=["Date",fund]).dropna(how="all")
+    return p.set_index(pd.to_datetime(p.Date))[fund].sort_index().loc["2010":]
 
 
 def main():
     p = load_prices()
     sessions = xc.get_calendar("XNYS",start="2009-12-01",end="2026-12-31").sessions_in_range("2010-01-01",p.index.max())
     issues = flags(p,sessions)
-    issues.to_csv(OUT/"daily_alerts.csv",index=False)
+    issues.to_csv(OUT/"daily_alerts.csv",float_format="%.10g",index=False)
     print(issues.rule.value_counts())
     if issues.action.eq("hold").any():
         raise ValueError("Resolve duplicate or invalid prices before computing risk")
@@ -86,18 +83,10 @@ def main():
     shocked.iloc[550] *= .5
     assert backtest(shocked).loc[p.index[550],"VaR99"] == bt.loc[p.index[550],"VaR99"]
     assert np.isclose(bt.VaR99.iloc[0],np.sort(-p.pct_change().iloc[1:251])[247])
-    bt.to_csv(OUT/"daily_backtest.csv")
+    bt.to_csv(OUT/"daily_backtest.csv",float_format="%.10g")
     by_year = bt.groupby(bt.index.year).breach.agg(["size","sum","mean"])
-    by_year.to_csv(OUT/"annual_breaches.csv")
+    by_year.to_csv(OUT/"annual_breaches.csv",float_format="%.10g")
     print(len(bt),bt.breach.sum(),bt.breach.mean())
-    fig,ax = plt.subplots(figsize=(11,4.4),layout="constrained")
-    ax.plot(bt.index,100*bt.VaR99,color="#006B66",label="Prior 250 observations")
-    hits = bt[bt.breach]
-    ax.scatter(hits.index,100*hits.loss,color="#AE4426",s=18,label="Realized loss above VaR")
-    ax.set(title="S Fund   /   Historical 99% loss threshold",ylabel="Loss per pricing interval (%)")
-    ax.spines[["right","top"]].set_visible(False)
-    ax.legend(frameon=False)
-    fig.savefig(OUT/"breaches.png",dpi=160)
     models(p)
 
 

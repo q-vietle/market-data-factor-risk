@@ -91,6 +91,34 @@ def test_diebold_mariano():
     assert coverage.dm_test(noise + 0.2) < 0.001
 
 
+def test_garch_variance_matches_the_recursion():
+    r2 = np.random.default_rng(4).normal(size=50) ** 2
+    var = [1.5]
+    for x in r2:
+        var.append(0.1 + 0.08 * x + 0.9 * var[-1])
+    assert coverage.garch_path(r2, 0.1, 0.08, 0.9, 1.5) == pytest.approx(np.array(var))
+
+
+def test_garch_fit_recovers_known_values():
+    rng = np.random.default_rng(5)
+    r2, var = np.empty(20_000), 1.0
+    for t in range(len(r2)):
+        r2[t] = var * rng.normal() ** 2
+        var = 0.05 + 0.10 * r2[t] + 0.85 * var
+    _, alpha, beta, long_run = coverage.fit_garch(r2)
+    assert alpha == pytest.approx(0.10, abs=0.02) and beta == pytest.approx(0.85, abs=0.03) and long_run == pytest.approx(1, abs=0.1)
+
+
+def test_garch_threshold_uses_only_earlier_losses():
+    loss = pd.Series(np.random.default_rng(6).standard_t(5, 420) / 100, pd.bdate_range("2020-01-01", periods=420))
+    shocked = loss.copy()
+    shocked.iloc[380] = 0.30
+    days = loss.index[320:]
+    base, new = (coverage.garch_threshold(x, days)[0] for x in (loss, shocked))
+    pd.testing.assert_series_equal(base.iloc[:61], new.iloc[:61])
+    assert new.iloc[61] > base.iloc[61]
+
+
 @pytest.mark.skipif(not (ROOT / "data/fund-price-history.csv").exists(), reason="price file not downloaded")
 def test_threshold_uses_only_earlier_losses():
     loss = -risk.load_prices().pct_change(fill_method=None).dropna().iloc[:600]
